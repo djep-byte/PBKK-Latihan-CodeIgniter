@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS db_tokonline CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE db_tokonline;
+CREATE TABLE IF NOT EXISTS shop_users(id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(60) UNIQUE NOT NULL, password VARCHAR(255) NOT NULL, role ENUM('admin','customer') NOT NULL DEFAULT 'customer') ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS shop_products(id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT UNSIGNED NOT NULL, stock INT UNSIGNED NOT NULL, description TEXT, image VARCHAR(255), active TINYINT NOT NULL DEFAULT 1) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS shop_orders(id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, address TEXT NOT NULL, total BIGINT NOT NULL, status ENUM('Menunggu pembayaran','Menunggu verifikasi','Diproses','Dikirim','Selesai') NOT NULL DEFAULT 'Menunggu pembayaran', proof VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(user_id) REFERENCES shop_users(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS shop_items(id INT AUTO_INCREMENT PRIMARY KEY, order_id INT NOT NULL, product_id INT NOT NULL, name VARCHAR(100) NOT NULL, price INT NOT NULL, qty INT NOT NULL, FOREIGN KEY(order_id) REFERENCES shop_orders(id), FOREIGN KEY(product_id) REFERENCES shop_products(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO shop_users(username,password,role) VALUES ('admin','$2y$12$io22xjK9RN22o8qNDg1I3.io5xJ3SRBY341I.im66bxkVfUcVZPpS','admin'),('pelanggan','$2y$12$io22xjK9RN22o8qNDg1I3.io5xJ3SRBY341I.im66bxkVfUcVZPpS','customer');
+INSERT IGNORE INTO shop_products(id,name,price,stock,description) VALUES (1,'Kaos Oversize',89000,20,'Kaos kasual nyaman'),(2,'Sneakers',199000,15,'Sepatu sehari-hari'),(3,'Tas Casual',129000,12,'Tas praktis'),(4,'Topi Canvas',49000,25,'Aksesori kasual');

@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS db_akademik CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE db_akademik;
+CREATE TABLE IF NOT EXISTS ak_users (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(50) UNIQUE NOT NULL, nama VARCHAR(100) NOT NULL, password VARCHAR(255) NOT NULL, role ENUM('admin','dosen','mahasiswa') NOT NULL) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS ak_courses (id INT AUTO_INCREMENT PRIMARY KEY,kode VARCHAR(20) UNIQUE NOT NULL,nama VARCHAR(100) NOT NULL,sks INT NOT NULL,dosen_id INT NOT NULL,hari VARCHAR(10) NOT NULL,mulai TIME NOT NULL,selesai TIME NOT NULL,FOREIGN KEY(dosen_id) REFERENCES ak_users(id)) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS ak_krs (id INT AUTO_INCREMENT PRIMARY KEY,student_id INT NOT NULL,course_id INT NOT NULL,nilai DECIMAL(5,2) NULL, UNIQUE(student_id,course_id),FOREIGN KEY(student_id) REFERENCES ak_users(id),FOREIGN KEY(course_id) REFERENCES ak_courses(id)) ENGINE=InnoDB;
+INSERT IGNORE INTO ak_users (username,nama,password,role) VALUES ('admin','Administrator','$2y$12$X1yQwKXs20aJs.5P8fddWe9H03eE0MGL6uTNe6B865EBp25bDauoq','admin'),('dosen','Dosen Demo','$2y$12$X1yQwKXs20aJs.5P8fddWe9H03eE0MGL6uTNe6B865EBp25bDauoq','dosen'),('mahasiswa','Mahasiswa Demo','$2y$12$X1yQwKXs20aJs.5P8fddWe9H03eE0MGL6uTNe6B865EBp25bDauoq','mahasiswa');
+INSERT IGNORE INTO ak_courses (kode,nama,sks,dosen_id,hari,mulai,selesai) SELECT 'IF101','Basis Data',3,id,'Senin','08:00','10:00' FROM ak_users WHERE username='dosen';
+INSERT IGNORE INTO ak_courses (kode,nama,sks,dosen_id,hari,mulai,selesai) SELECT 'IF102','Pemrograman Web',3,id,'Selasa','10:00','12:00' FROM ak_users WHERE username='dosen';
