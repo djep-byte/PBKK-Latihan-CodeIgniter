@@ -1,134 +1,194 @@
-# \# PBKK — Latihan Framework CodeIgniter
+# PBKK — Latihan Framework CodeIgniter
 
-# 
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3.1.13-EF4223?logo=codeigniter&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-Framework-7952B3?logo=bootstrap&logoColor=white)
 
-# Repository tugas mata kuliah Pemrograman Berbasis Kerangka Kerja (PBKK) — Teknik Informatika ITS.
+Repository tugas mata kuliah Pemrograman Berbasis Kerangka Kerja (PBKK), Departemen Teknik Informatika, Institut Teknologi Sepuluh Nopember.
 
-# 
+Repository ini berisi implementasi framework CodeIgniter dalam pengembangan tiga aplikasi berbasis web menggunakan arsitektur Model-View-Controller (MVC).
 
-# \## Daftar Project
+## Struktur Repository
 
-# 
+```text
+PBKK-Latihan-CodeIgniter/
+├── Latihan1/
+├── Latihan2/
+│   ├── SistemAkademik/
+│   └── OnlineShop/
+├── .gitignore
+└── README.md
+```
 
-# \### Latihan 1 — Sistem Manajemen Produk
+## Latihan 1 — Sistem Manajemen Produk
 
-# 
+Aplikasi berbasis web untuk mengelola data produk menggunakan framework CodeIgniter.
 
-# \- Implementasi MVC CodeIgniter.
+### Fitur
 
-# \- CRUD data produk.
+- Implementasi arsitektur MVC.
+- Routing dan Controller.
+- Integrasi Bootstrap dan SB Admin 2.
+- Create, Read, Update, Delete (CRUD).
+- Upload gambar produk.
+- Autentikasi pengguna.
+- Dashboard administrator.
 
-# \- Upload gambar produk.
+**Database:** `db_produk`
 
-# \- Autentikasi pengguna.
+---
 
-# \- Dashboard SB Admin 2.
+## Latihan 2A — Sistem Akademik (SIAKAD)
 
-# 
+Sistem informasi akademik yang mendukung pengelolaan kegiatan akademik dengan tiga role pengguna, yaitu administrator, dosen, dan mahasiswa.
 
-# \### Latihan 2A — Sistem Akademik (SIAKAD)
+### Administrator
 
-# 
+- Manajemen data mahasiswa.
+- Manajemen data dosen.
+- Manajemen data mata kuliah.
 
-# \- Manajemen data mahasiswa, dosen, dan mata kuliah.
+### Dosen
 
-# \- Multi-role: Admin, Dosen, dan Mahasiswa.
+- Melihat data mahasiswa.
+- Pengelolaan nilai mahasiswa.
 
-# \- Pengisian Kartu Rencana Studi (KRS).
+### Mahasiswa
 
-# \- Validasi maksimal 24 SKS.
+- Pengisian Kartu Rencana Studi (KRS).
+- Validasi maksimal 24 SKS.
+- Validasi bentrok jadwal.
+- Melihat Kartu Hasil Studi (KHS).
+- Melihat Indeks Prestasi Semester.
 
-# \- Pengelolaan nilai mahasiswa.
+**Database:** `db_akademik`
 
-# \- Kartu Hasil Studi (KHS).
+---
 
-# 
+## Latihan 2B — tokOnline
 
-# \### Latihan 2B — tokOnline
+Aplikasi e-commerce berbasis web dengan antarmuka bertema oranye yang mendukung proses transaksi antara pelanggan dan administrator.
 
-# 
+### Pelanggan
 
-# Aplikasi e-commerce dengan antarmuka bertema oranye.
+- Registrasi dan autentikasi.
+- Katalog produk.
+- Pencarian produk.
+- Keranjang belanja.
+- Checkout pesanan.
+- Upload bukti pembayaran.
+- Riwayat pesanan.
 
-# 
+### Administrator
 
-# \- Registrasi dan autentikasi pelanggan.
+- Dashboard penjualan.
+- Manajemen data produk.
+- Upload gambar produk.
+- Manajemen stok.
+- Manajemen pesanan.
+- Verifikasi pembayaran.
+- Pembaruan status pengiriman.
 
-# \- Katalog dan pencarian produk.
+**Database:** `db_tokonline`
 
-# \- Keranjang belanja dan checkout.
+Sistem pembayaran menggunakan simulasi transfer bank untuk keperluan praktikum.
 
-# \- Upload bukti pembayaran.
+---
 
-# \- Manajemen produk dan stok.
+## Teknologi yang Digunakan
 
-# \- Verifikasi pembayaran dan pengelolaan pesanan.
+| Teknologi | Keterangan |
+|---|---|
+| CodeIgniter 3.1.13 | Backend Framework |
+| PHP 8.2 | Programming Language |
+| MySQL / MariaDB | Database |
+| Bootstrap | Frontend Framework |
+| SB Admin 2 | Admin Dashboard Template |
+| HTML | Web Structure |
+| CSS | Web Styling |
+| JavaScript | Web Interactivity |
+| XAMPP | Local Development Environment |
 
-# \- Dashboard administrator.
+## Panduan Instalasi
 
-# 
+### 1. Clone Repository
 
-# \## Teknologi
+```bash
+git clone https://github.com/djep-byte/PBKK-Latihan-CodeIgniter.git
+```
 
-# 
+### 2. Pindahkan Project
 
-# \- CodeIgniter 3.1.13
+Salin folder aplikasi yang ingin dijalankan ke direktori XAMPP.
 
-# \- PHP 8.2
+```text
+C:\xampp\htdocs\
+```
 
-# \- MySQL / MariaDB
+### 3. Jalankan XAMPP
 
-# \- Bootstrap
+Aktifkan layanan Apache dan MySQL melalui XAMPP Control Panel.
 
-# \- SB Admin 2
+### 4. Import Database
 
-# \- HTML, CSS, dan JavaScript
+Buka phpMyAdmin.
 
-# \- XAMPP
+```text
+http://localhost/phpmyadmin/
+```
 
-# 
+Import file `database.sql` dari masing-masing aplikasi ke database yang sesuai.
 
-# \## Panduan Instalasi
+| Aplikasi | Database |
+|---|---|
+| Latihan 1 | db_produk |
+| Sistem Akademik | db_akademik |
+| tokOnline | db_tokonline |
 
-# 
+### 5. Konfigurasi Aplikasi
 
-# 1\. Clone repository.
+Buka direktori konfigurasi pada masing-masing aplikasi.
 
-# 2\. Salin folder aplikasi yang ingin dijalankan ke direktori `htdocs` pada XAMPP.
+```text
+application/config/
+```
 
-# 3\. Aktifkan Apache dan MySQL.
+Salin file konfigurasi berikut.
 
-# 4\. Import file `database.sql` melalui phpMyAdmin ke database yang sesuai.
+```text
+config.example.php   -> config.php
+database.example.php -> database.php
+```
 
-# 5\. Salin `config.example.php` menjadi `config.php`.
+Sesuaikan konfigurasi dengan lingkungan lokal, meliputi:
 
-# 6\. Salin `database.example.php` menjadi `database.php`.
+- Base URL.
+- Encryption Key.
+- Database Hostname.
+- Database Username.
+- Database Password.
+- Database Name.
 
-# 7\. Sesuaikan base URL, encryption key, dan konfigurasi database.
+### 6. Jalankan Aplikasi
 
-# 8\. Akses aplikasi melalui localhost.
+Apabila folder aplikasi diberi nama `latihan1`, `akademik`, dan `tokOnline`, akses aplikasi melalui browser menggunakan URL berikut.
 
-# 
+| Aplikasi | URL |
+|---|---|
+| Latihan 1 | http://localhost/latihan1/ |
+| Sistem Akademik | http://localhost/akademik/ |
+| tokOnline | http://localhost/tokOnline/ |
 
-# \## Akun Demo
+## Akun Demo
 
-# 
+| Aplikasi | Role | Username | Password |
+|---|---|---|---|
+| Latihan 1 | Admin | admin | Admin123! |
+| SIAKAD | Admin | admin | Akademik123! |
+| SIAKAD | Dosen | dosen | Akademik123! |
+| SIAKAD | Mahasiswa | mahasiswa | Akademik123! |
+| tokOnline | Admin | admin | Toko123! |
+| tokOnline | Pelanggan | pelanggan | Toko123! |
 
-# | Aplikasi | Username | Password |
-
-# |---|---|---|
-
-# | Latihan 1 | admin | Admin123! |
-
-# | SIAKAD | admin | Akademik123! |
-
-# | SIAKAD | dosen | Akademik123! |
-
-# | SIAKAD | mahasiswa | Akademik123! |
-
-# | tokOnline | admin | Toko123! |
-
-# | tokOnline | pelanggan | Toko123! |
-
-# 
-
+Seluruh akun demo disediakan untuk keperluan demonstrasi dan pengujian lokal.
