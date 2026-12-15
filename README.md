@@ -192,3 +192,11 @@ Apabila folder aplikasi diberi nama `latihan1`, `akademik`, dan `tokOnline`, aks
 | tokOnline | Pelanggan | pelanggan | Toko123! |
 
 Seluruh akun demo disediakan untuk keperluan demonstrasi dan pengujian lokal.
+
+## Dokumentasi
+<img width="1280" height="579" alt="image" src="https://github.com/user-attachments/assets/aa99cb24-ed30-438a-a4fd-c9fedb9e8b0d" />
+latihan 1
+<img width="1280" height="714" alt="image" src="https://github.com/user-attachments/assets/9b085c17-5817-45d7-af9f-534df959af5c" />
+latihan 2 - SIAKAD
+<img width="1280" height="621" alt="image" src="https://github.com/user-attachments/assets/fb2ad0d1-5e9f-4371-9ee3-43f58e71eb95" />
+latihan 2 - tokOnline
