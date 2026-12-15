@@ -1,0 +1,21 @@
+# Sensitive configuration
+**/application/config/database.php
+**/application/config/config.php
+
+# Cache and logs
+**/application/cache/*
+**/application/logs/*
+
+# Uploaded files
+**/uploads/*
+!**/uploads/index.html
+!**/uploads/.gitkeep
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archive files
+*.zip
